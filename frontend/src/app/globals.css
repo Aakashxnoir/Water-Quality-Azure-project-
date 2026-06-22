@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  
+  --surface-primary: #0a0a0a;
+  --surface-secondary: #121212;
+  --surface-tertiary: #1a1a1a;
+  
+  --border-light: #1f1f1f;
+  --border-medium: #333333;
+  --border-heavy: #ffffff;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #8a8a8a;
+  --text-muted: #444444;
+  
+  --color-good: #00ff5f;
+  --color-good-glow: rgba(0, 255, 95, 0.15);
+  --color-poor: #ff003c;
+  --color-poor-glow: rgba(255, 0, 60, 0.15);
+  --color-moderate: #8a8a8a;
+  
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  letter-spacing: -0.02em;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Brutalist UI helper classes */
+.brutalist-border {
+  border: 1px solid var(--border-medium);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutalist-border:hover {
+  border-color: var(--border-heavy);
+}
+
+.glow-good {
+  box-shadow: 0 0 20px var(--color-good-glow);
+  border-color: var(--color-good) !important;
+}
+
+.glow-poor {
+  box-shadow: 0 0 20px var(--color-poor-glow);
+  border-color: var(--color-poor) !important;
+}
+
+/* Scanline Effect */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.06),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 4px, 6px 100%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* Custom Brutalist Range Input */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+
+input[type="range"]:focus {
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: #1a1a1a;
+  border: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  height: 16px;
+  width: 12px;
+  background: #ffffff;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -6px;
+  border-radius: 0;
+  transition: background-color 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: #aaaaaa;
+}
+
+/* Dynamic styling classes */
+.text-good {
+  color: var(--color-good);
+  text-shadow: 0 0 8px rgba(0, 255, 95, 0.3);
+}
+
+.text-poor {
+  color: var(--color-poor);
+  text-shadow: 0 0 8px rgba(255, 0, 60, 0.3);
+}
+
+.text-moderate {
+  color: var(--color-moderate);
+}
+
+/* Grid overlay background */
+.digital-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
